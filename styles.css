@@ -156,6 +156,7 @@ a {
 }
 
 .site-nav__link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -172,12 +173,18 @@ a {
   color: var(--ink);
 }
 
+/* The dot marks the current page but must not widen the link: the nav is
+   right-aligned, so an inline mark would nudge the labels sideways as the
+   reader moves between pages. It rides in the gutter instead. */
 .site-nav__link[aria-current="page"]::after {
   content: "";
-  flex: none;
+  position: absolute;
+  top: 50%;
+  left: 100%;
   width: 3px;
   height: 3px;
   margin-left: 0.5rem;
+  transform: translateY(-50%);
   background: var(--rust);
 }
 
