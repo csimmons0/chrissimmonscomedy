@@ -186,7 +186,7 @@ a {
    -------------------------------------------------------------------------- */
 
 .main {
-  padding-block: clamp(3.5rem, 10vw, 7.5rem) 0;
+  padding-block: clamp(2.5rem, 7vw, 5rem) 0;
 }
 
 .page-title {
@@ -202,16 +202,17 @@ a {
    -------------------------------------------------------------------------- */
 
 .shows {
-  margin-top: clamp(3.5rem, 9vw, 6rem);
+  margin-top: clamp(2.5rem, 6vw, 4rem);
   max-width: 40rem;
 }
 
 .show + .show {
-  margin-top: clamp(2.75rem, 6vw, 4rem);
+  margin-top: clamp(1.75rem, 4.5vw, 3rem);
 }
 
 /* The date leads each entry: it is the reader's first question, so it is
-   the largest and heaviest line. Address second, venue name last. */
+   the largest and heaviest line. Venue name second, address last; the two
+   share one size and weight. */
 .show__date {
   color: var(--ink);
   font-size: 1.4375rem;
@@ -221,6 +222,7 @@ a {
   text-wrap: balance;
 }
 
+.show__venue,
 .show__address {
   margin-top: 0.35rem;
   color: var(--ink);
@@ -229,19 +231,11 @@ a {
   line-height: 1.5;
 }
 
-.show__venue {
-  margin-top: 0.3rem;
-  color: var(--muted);
-  font-size: 0.9375rem;
-  font-weight: 400;
-  line-height: 1.4;
-}
-
 .show__tickets {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  margin-top: 0.9rem;
+  margin-top: 0;
   font-size: 0.9375rem;
   text-decoration: underline;
   text-decoration-color: var(--rust);
@@ -256,7 +250,7 @@ a {
 
 .shows__empty {
   max-width: 34ch;
-  margin-top: clamp(3.5rem, 9vw, 6rem);
+  margin-top: clamp(2.5rem, 6vw, 4rem);
   text-wrap: pretty;
 }
 
@@ -299,7 +293,7 @@ a {
    -------------------------------------------------------------------------- */
 
 .site-footer {
-  padding-block: clamp(4rem, 9vw, 6.5rem) clamp(2rem, 4vw, 3rem);
+  padding-block: clamp(3rem, 7vw, 5rem) clamp(2rem, 4vw, 3rem);
   color: var(--muted);
   font-size: 0.875rem;
 }

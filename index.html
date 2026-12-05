@@ -4,11 +4,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
-    <!-- spook-comedy-website template. Populate with the populate-comedy-website skill. -->
-    <title>Upcoming Shows — [COMEDIAN NAME]</title>
+    <title>Upcoming Shows — Chris Simmons</title>
     <meta
       name="description"
-      content="Upcoming shows for [COMEDIAN NAME]: dates, addresses, and ticket links."
+      content="Upcoming shows for Chris Simmons: dates, addresses, and ticket links."
     />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -18,14 +17,9 @@
     <header class="site-header">
       <div class="wrap masthead">
         <a class="wordmark" href="index.html">
-          <span class="wordmark__name">[COMEDIAN NAME]</span>
-          <span class="wordmark__role">Stand-up comedian in [CITY], California</span>
+          <span class="wordmark__name">Chris Simmons</span>
+          <span class="wordmark__role">Stand-up comedian in Oakland, California</span>
         </a>
-
-        <nav class="site-nav" aria-label="Primary">
-          <a class="site-nav__link" href="index.html" aria-current="page">Shows</a>
-          <a class="site-nav__link" href="about.html">About</a>
-        </nav>
       </div>
     </header>
 
@@ -34,48 +28,44 @@
         <h1 class="page-title">Upcoming Shows</h1>
       </header>
 
-      <!-- One list item per show, in chronological order. For each show set:
-           the <time> text and its matching datetime attribute (weekday
-           spelled out, e.g. "Friday 15 January 2027, 7:00 pm"), the street
-           address, the city, the venue name, the ticket href (a real booking
-           URL, or delete the link if there isn't one), and the ticket link's
-           aria-label ("Tickets for VENUE, DATE"). Duplicate or delete whole
-           list items; never leave a bracketed placeholder unfilled. -->
       <ol class="shows">
         <li class="show">
           <p class="show__date">
-            <time datetime="2027-01-15T19:00">Friday 15 January 2027, 7:00 pm</time>
+            <time datetime="2026-12-05T19:00">Sat 5 December 2026, 7:00 pm</time>
+            and <time datetime="2026-12-05T21:00">9:00 pm</time>
           </p>
-          <p class="show__address">[STREET ADDRESS], [CITY]</p>
-          <h2 class="show__venue">[VENUE NAME]</h2>
-          <a class="show__tickets" href="#" aria-label="Tickets for [VENUE NAME], [DATE]">Tickets</a>
+          <h2 class="show__venue">Hella510 @ Fluid510</h2>
+          <p class="show__address">1544 Broadway, Oakland</p>
+          <a
+            class="show__tickets"
+            href="https://www.eventbrite.com/e/hella510-oakland-stand-up-comedy-nights-tickets-755034999007"
+            aria-label="Tickets for Fluid510, 5 December 2026"
+            >Tickets</a
+          >
         </li>
 
         <li class="show">
           <p class="show__date">
-            <time datetime="2027-01-23T20:30">Saturday 23 January 2027, 8:30 pm</time>
+            <time datetime="2026-12-08T20:00">Tue 8 December 2026, 8:00 pm</time>
           </p>
-          <p class="show__address">[STREET ADDRESS], [CITY]</p>
-          <h2 class="show__venue">[VENUE NAME]</h2>
-          <a class="show__tickets" href="#" aria-label="Tickets for [VENUE NAME], [DATE]">Tickets</a>
+          <h2 class="show__venue">Sports Page</h2>
+          <p class="show__address">10440 MacArthur Blvd, Oakland</p>
         </li>
 
         <li class="show">
           <p class="show__date">
-            <time datetime="2027-02-04T21:15">Thursday 4 February 2027, 9:15 pm</time>
+            <time datetime="2026-12-10T20:00">Thu 10 December 2026, 8:00 pm</time>
           </p>
-          <p class="show__address">[STREET ADDRESS], [CITY]</p>
-          <h2 class="show__venue">[VENUE NAME]</h2>
-          <a class="show__tickets" href="#" aria-label="Tickets for [VENUE NAME], [DATE]">Tickets</a>
+          <h2 class="show__venue">Old Maxwells</h2>
+          <p class="show__address">341 13th St, Oakland</p>
         </li>
 
         <li class="show">
           <p class="show__date">
-            <time datetime="2027-02-17T19:30">Wednesday 17 February 2027, 7:30 pm</time>
+            <time datetime="2027-03-04T19:30">Thu 4 March 2027, 7:30 pm</time>
           </p>
-          <p class="show__address">[STREET ADDRESS], [CITY]</p>
-          <h2 class="show__venue">[VENUE NAME]</h2>
-          <a class="show__tickets" href="#" aria-label="Tickets for [VENUE NAME], [DATE]">Tickets</a>
+          <h2 class="show__venue">Beer Cafe</h2>
+          <p class="show__address">1541 Giammona Dr, Walnut Creek</p>
         </li>
       </ol>
 
@@ -85,7 +75,7 @@
 
     <footer class="site-footer">
       <div class="wrap">
-        <p>© [YEAR] [COMEDIAN NAME].</p>
+        <p>© 2026 Chris Simmons.</p>
       </div>
     </footer>
   </body>
