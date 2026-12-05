@@ -1,13 +1,13 @@
 ---
 name: populate-comedy-website
-description: Populates the personal comedy website — adding or updating shows, the bio, and identity fields. Use whenever the user gives show dates, venue bookings, bio text, or contact changes for their comedy site.
+description: Populates the personal comedy website — shows, the copyright year, and explicit copy changes. Use whenever the user gives show dates, venue bookings, or asks to change the bio or contact details.
 ---
 
 # Populating the comedy website
 
-A static site with no JavaScript and no remote assets: `index.html` (Upcoming Shows), `about.html` (bio), `styles.css` (shared), `images/headshot.jpg`. The repository root is the deployed copy; `src/` holds the same files as an untouched template. Populate the root and leave `src/` alone unless the user asks for a template change.
+A static site with no JavaScript and no remote assets: `index.html` (Upcoming Shows), `about.html` (bio), `styles.css` (shared), `images/headshot.jpg`. The repository root is the deployed copy; `src/` is the master copy with the identity fields — stage name, home city, profession, bio, and contact — already hard-coded. Populate the root and leave `src/` alone unless the user asks for a template change.
 
-This skill fills the bracketed `[PLACEHOLDER]` fields with real facts and keeps the design intact. It is a fill-in skill, not a redesign skill.
+This skill fills the remaining bracketed fields — shows, the copyright year, and ticket labels — with real facts and keeps the design intact. It is a fill-in skill, not a redesign skill.
 
 ## Ground rules
 
@@ -19,16 +19,26 @@ This skill fills the bracketed `[PLACEHOLDER]` fields with real facts and keeps 
 
 | Token | Meaning |
 | --- | --- |
-| `[COMEDIAN NAME]` | Stage name — `<title>`, meta description, wordmark, bio lede, footers |
-| `[CITY]` | Home city (California is assumed everywhere else; addresses carry no state) — wordmark role, per-show address line, bio lede |
-| `[YEAR]` | Copyright year, both footers |
+| `[YEAR]` | Copyright year, both footers — the one placeholder that must be refreshed annually |
 | `[VENUE NAME]` | Venue, one per show — `index.html` only |
 | `[STREET ADDRESS]` | Venue street address, one per show — `index.html` only |
+| `[CITY]` | Venue city in a show address — varies per show (Oakland, Walnut Creek, …) |
 | `[DATE]` | Ticket `aria-label` only; goes with the real date once set |
-| `[CONTACT EMAIL]` | Booking email — `about.html` only |
-| `[BIO PARAGRAPH]` | The self-description — `about.html` only |
+
+Identity copy is no longer a placeholder. `src/` and the root both carry Chris Simmons, Oakland, the stand-up-comedian role, the bio sentences, and the Instagram DM contact. Do not turn these back into tokens.
 
 Sample dates in the template (January–February 2027) model the format only, and live in `src/` by design. Populated shows carry the user's real dates.
+
+## Bookings calendar
+
+Show data comes from Chris's bookings calendar: a Proton Calendar ICS feed held in 1Password, Personal vault, item `my-bookings-calendar`, field `credential`. That field is the full subscribed-feed URL with its access keys — treat it as a secret: read it into a private temp file and never paste it into this repo, this skill, or a page.
+
+```bash
+op read --out-file /tmp/cs-bookings.url "op://Personal/my-bookings-calendar/credential"
+curl -sSL "$(cat /tmp/cs-bookings.url)" -o /tmp/cs-bookings.ics
+```
+
+Refetch on every edit pass, then parse with the `calendar-feed-extraction` skill. In the feed, `SUMMARY` is the venue label, `LOCATION` carries the street address (drop state/ZIP on the page), and a ticket URL may sit in `DESCRIPTION`. Times are Pacific wall times; confirm call time versus show time before publishing.
 
 ## Show layout
 
@@ -41,21 +51,21 @@ Each show is one `<li class="show">`, in chronological order, with its lines in 
 
 ## Procedure
 
-1. Collect the facts from the user: show dates/times, venues, street addresses, ticket URLs, event names, bio text, email. Missing anything → ask before editing. Confirm that calendar times are show times, not call times.
+1. Collect the facts from the user and the bookings calendar: show dates/times, venues, street addresses, ticket URLs, and event names. Missing anything → ask before editing. Confirm that calendar times are show times, not call times.
 2. On shows, for each show duplicate an entire `<li class="show">`, in chronological order, and set the `<time>` text and matching `datetime` attribute, the venue line (applying the `@` rule), the address, and the ticket link. Deleting a show = deleting the whole list item, never leaving a stub.
 3. For an empty calendar: delete every `<li class="show">` and remove the `hidden` attribute from the `.shows__empty` line, which stays exactly "No upcoming shows."
-4. On the about page, replace `[COMEDIAN NAME]`, `[CITY]`, `[CONTACT EMAIL]`, and `[BIO PARAGRAPH]` with the user's text in each place they occur, including `<title>`, the meta description, and the wordmark. The bio paragraph is written in the user's voice from what they said, plain factual sentences; if the user gives the text verbatim, use it verbatim. For a shows-only site, leave `about.html` unpublished and delete the `<nav>` from `index.html` so the header holds only the wordmark.
+4. The about page's identity copy is fixed in `src/` and the root. Change it only when the user explicitly supplies new copy. For a shows-only site, leave `about.html` unpublished and delete the `<nav>` from `index.html` so the header holds only the wordmark.
 5. `[YEAR]` in both footers: the current year.
 
 ## Verification
 
-Every gate must pass before reporting done; all are one sweep on the deployed root (`src/` keeps its placeholders by design):
+Every gate must pass before reporting done; all are one sweep on the deployed root (`src/` intentionally keeps the sample shows and their bracketed fields):
 
-- **No leftover placeholders**: a content search for `\[[A-Z][A-Z ]+\]` over each published page returns nothing. An unpublished `about.html` keeps its placeholders until it is used.
+- **No leftover placeholders**: a content search for `\[[A-Z][A-Z ]+\]` over each published page returns nothing.
 - **No sample dates left**: the template's five `datetime` values (`2027-01-15T19:00`, `2027-01-15T21:00`, `2027-01-23T20:30`, `2027-02-04T21:15`, `2027-02-17T19:30`) return nothing in the root. Any still present means an unfilled entry.
 - **Structure intact**: each published page parses with no mismatches; `styles.css` braces balance; nav links resolve when a nav is present.
 - **Order and styling**: shows read date → venue → address → tickets; `.show__venue` and `.show__address` share one rule block; the ticket link follows the address directly.
-- **No new dependencies**: a content search for `http://`, `https://`, `<script`, and `@import` across the three files returns nothing except ticket booking URLs in `href`.
+- **No new dependencies**: a content search for `http://`, `https://`, `<script`, and `@import` across the three files returns nothing except ticket booking URLs, and the Instagram profile link, in `href`.
 - **Times are recomputed**, never carried from the template: every displayed weekday matches its `datetime`, and in a two-time entry both `datetime` values are correct.
 
 ## Pitfalls
